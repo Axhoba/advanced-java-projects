@@ -1,0 +1,129 @@
+-What Transport Service on application needs
+Timing, Throughput , Sercurity, Data Intergrity
+
+Elements of Protocols
+encoding
+formatting and encapsulation
+size
+timing
+delivery options
+
+-Internet Applications
+web -HTTP(Hyper text transfer protocol)
+Email-SMTP(Simple Mail Transfer Protocol)
+Streaming of Multimedia-RTTP(Real time transfer protocol)
+Remote-TELNET(Telecommunication network protocol)
+File Transfer-FTP(File transfer protocol)
+
+Application: supporting network applications Ftp, smtp, http
+Transport: process-process data transfer Tcp, udp
+Network: routing of datagrams from source to destination IP, routing protocols
+Link: data transfer between neighboring network elements Ethernet
+Physical: bits “on the wire”
+
+-Unkwown IP address
+DNS
+UDP for DNS and TCP for HTTP
+
+-Three-way handshake
+First, your computer will send a connection request message to the Web server and wait for a reply. The Web server will eventually receive your connection request message and return a connection reply message.
+Knowing that it is now OK to request the Web document, your computer then sends the name of the Web page it wants to fetch from that Web server in a GET message. 
+Finally, the Web server returns the Web page (file) to your computer
+
+-How does SMTP mark the end of a message body?
+SMTP server uses CRLF(carriage return line feed) to determine end of message.
+
+-How is a UDP socket fully identified? What about a TCP socket? What is the difference between the full identification of both sockets? [3]
+• A UDP socket is fully identified by the destination IP address and the destination port.
+• A TCP socket, instead, is fully identified by the source IP address, the source port, the destination address, and the destination port. 
+• This happens as TCP establishes a bi-directional full-duplex session between the sender and the receiver.
+
+-Symmetric 
+In a symmetric computer network, all devices transmit and receive data at equal rates. 
+Asymmetric systems support more bandwidth in one direction than the other.
+
+Analog Signal	                        	Digital Signal
+Memory is Stored in the form of waves.		The signal is Stored in form of a binary bit.
+
+-Network or networks
+Question: given millions of access ISPs, how to connect them together
+Option: connect each access ISP to every other access ISP? 
+
+Option: connect each access ISP to one global transit ISP? 
+Customer and provider ISPs have economic agreement
+
+-Modularisation
+The concept of modularisation is used for reducing the complexity of a system. 
+
+-How is a UDP socket fully identified? What about a TCP socket? What is the difference between the full identification of both sockets?
+• A UDP socket is fully identified by the destination IP address and the destination port.
+• A TCP socket, instead, is fully identified by the source IP address, the source port, the 
+destination address, and the destination port. 
+• This happens as TCP establishes a bi-directional full-duplex session between the sender 
+and the receiver
+
+-The key differences between routing and forwarding is that:
+• Forwarding is a router’s local action of transferring packets from its input interfaces to its 
+output interfaces, and forwarding takes place at very short timescales (typically a few 
+nanoseconds), and thus is typically implemented in hardware. 
+• Routing refers to the network-wide process that determines the end-to-end paths that 
+packets take from sources to destinations. Routing takes place on much longer timescales 
+(typically seconds), and is often implemented in software.
+
+-Socket
+A process sends messages into, and receives messages from, the network through a software interface called a socket.
+
+The distinction between an iterated query and recursive query
+Recursive query:
+Puts burden of name resolution on contacted name server
+Heavy load at upper levels of hierarchy?
+Iterated query:
+Contacted server replies with name of server to contact
+“I don’t know this name, but ask this server”
+
+Suppose that the UDP receiver computes the Internet checksum for the received UDP segment and finds that it matches the value carried in the checksum field. Can the receiver be absolutely certain that no bit errors have occurred? Explain.
+No, the receiver cannot be absolutely certain that no bit errors have occurred. This is because of the manner in which the checksum for the packet is calculated. If the corresponding bits (that would be added together) of two 16-bit words in the packet were 0 and 1 then even if these get flipped to 1 and 0 respectively, the sum still remains the same.Hence, the 1s complement the receiver calculates will also be the same.This means the checksum will verify even if there was transmission error.
+
+Demultiplexing at receiver - use header info to deliver received segments to correct socket
+Multiplexing at sender - handle data from multiple sockets, add transport header (later used for demultiplexing)
+
+UDP and TCP use 1s complement for their checksums. Suppose you have the following three 8-bit bytes: 01010011, 01100110, 01110100. What is the 1s complement of the sum of these 8-bit bytes? (Note that although UDP and TCP use 16-bit words in computing the checksum, for this problem you are being asked to consider 8-bit sums.) Show all work. [3]
+Note, wrap around if overflow.
+0 1 0 1 0 0 1 1
++ 0 1 1 0 0 1 1 0
+1 0 1 1 1 0 0 1 (1)
+1 0 1 1 1 0 0 1
++ 0 1 1 1 0 1 0 0
+0 0 1 0 1 1 0 1 (1)
+One's complement = 1 1 0 1 0 0 1 0.
+
+Theres no difference between a host and end system.The different types of end systems are PC's,web servers, mail servers.
+
+In Demultiplexing Socket will receive the messages and use destination IP address and approriate source IP addresses will be used by host.
+Each datagram carries one transport-layer segment.
+
+As a computer scientist DNS, since DNS queries dont carry information about a client who initaited it, hackers are able to manipulate the IP address. 
+Since the DNS has a master-slave relationship, if the master server is manipulated or damaged it will be hard to access the website that is hosted in it. 
+Hackers target the server machine and make it redirect to other pages and this enable them to find multiple ways of hacking information.
+
+A user requests a Web page that consists of some text and three images.For this page, the client will send one request message and receive fourresponse messages.
+This statement is false. 
+The client would receive a response for eachrequest so if it sent a request then it would get a response of the same amount. 
+So if it sendthree requests it would get three responses and so on.
+
+Two distinct Web pages (for example, and ) can be sent over the same persistentconnection.
+This is true.
+
+With nonpersistent connections between browser and origin server, it ispossiblefor a single TCP segment to carry two distinct HTTP request messages.
+Thisstatement is false. 
+A non-persistent connection would handle each web page in a separateconnection.
+So each separate connection needs a new request. This has some draw backssince each new connection can take longer to respond
+
+HTTP response messages never have an empty message body.
+This statement istrue.
+
+The Date: header in the HTTP response message indicates when the
+object in the response was last modified.
+This statement is false. 
+This tells when thedate header was created and not when it was modified. Found on page 106 it states 
+“TheDate: header line indicated the time and date when the HTTP response was created and sentby the server

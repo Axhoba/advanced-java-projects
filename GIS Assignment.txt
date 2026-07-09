@@ -1,0 +1,112 @@
+SERVER
+#import socket library 
+import socket 
+# Create a socket object and make a simple socket, passing two arguments 
+# The first parameter is AF_INET and the second one is SOCK_STREAM. 
+#AF_INET refers to the address family ipv4. 
+#The SOCK_STREAM means connection oriented TCP protocol & print confirmation. 
+server = socket.socket(socket.AF_INET,socket.SOCK_STREAM) 
+print("Socket Successfully Created") 
+#Now we need to connect to the server but we need the IP address of the server 
+#To get the name of the server you need to know the name of the host 
+ip=socket.gethostbyname(socket.gethostname()) 
+#if you want to see the ip address of the server you can just print it 
+print(ip) 
+# Now that we have the ip address, we need the port on which we want to connect 
+#We put the value 1234, the default port for socket 
+port = 1234 
+#Now we have the ip address and the port 
+#We will now bind them together into a tuple 
+address=(ip, port) 
+# Now bind the address to the server 
+server.bind(address) 
+#Enable the Server to listen to a connection request and print a confirmation 
+server.listen(1) 
+print ("[*] Started Listening on" ,ip, ":" ,port) 
+# Once there is a connection request, the server must accept and print a aconfirmation 
+client, addr = server.accept() 
+print ("[*] Got a Connection from " ,addr[0], ":" ,addr[1]) 
+#Now that we are connected, we may want to receive data from the client 
+while True: 
+ data = client.recv(1024) 
+ print ("[*] Received" ,data, "from the client ")
+ myStr = data.decode()
+ print ("Processing data") 
+ 
+ 
+ #Because the server provides services, we can anticipate what received data can 
+ #be, for example 
+ 
+ if(myStr == 'Hello Server'): 
+ print("Processing done.\n[*] Reply Sent") 
+ client.send("Welcome".encode()) 
+ elif(myStr == 'disconnect'): 
+ client.send("Goodbye".encode()) 
+ else: 
+ client.send('Invalid data'.encode()) 
+ print("Processing done: Invalid data.\n [*] Reply sent") 
+ break
+# close the connection 
+client.close()
+
+TUT CLIENT
+#import socket library 
+import socket 
+# Create a socket object 
+server = socket.socket() 
+# Connect to the server on local computer 
+server.connect(('172.20.10.5', 1234)) 
+# Send data from the client to the server 
+server.send('disconnect'.encode()) 
+# receive data from the server 
+print (server.recv(1024).decode()) 
+server.close() 
+
+
+PRAC
+Import socket module
+from socket import * 
+import sys # In order to terminate the program
+# Create a TCP server socket (AF_INET is used for IPv4 protocols) (SOCK_STREAM is used for TCP)
+serverSocket = socket(AF_INET, SOCK_STREAM)
+# Assign a port number
+serverPort = 6789
+# Bind the socket to server address and server port
+serverSocket.bind(("", serverPort))
+# Listen to at most 1 connection at a time
+serverSocket.listen(1)
+# Server should be up and running and listening to the incoming connections
+while True:
+print('The server is ready to receive')
+# Set up a new connection from the client
+connectionSocket, addr = serverSocket.accept()
+# If an exception occurs during the execution of try clause the rest of the clause is skipped
+# If the exception type matches the word after except the except clause is executed
+try:
+# Receives the request message from the client
+message = connectionSocket.recv(1024).decode()
+# Extract the path of the requested object from the message
+# The path is the second part of HTTP header, identified by [1]
+filename = message.split()[1]
+# Because the extracted path of the HTTP request includes a character '\', 
+#we read the path from the second character 
+f = open(filename[1:])
+# Store the entire contenet of the requested file in a temporary buffer
+outputdata = f.read()
+# Send the HTTP response header line to the connection socket
+connectionSocket.send("HTTP/1.1 200 OK\r\n\r\n".encode()) 
+# Send the content of the requested file to the connection socket
+for i in range(0, len(outputdata)): 
+connectionSocket.send(outputdata[i].encode())
+connectionSocket.send("\r\n".encode()) 
+# Close the client connection socket
+connectionSocket.close()
+except IOError:
+# Send HTTP response message for file not found
+connectionSocket.send("HTTP/1.1 404 Not Found\r\n\r\n".encode())
+connectionSocket.send("<html><head></head><body><h1>404
+Not Found</h1></body></html>\r\n".encode())
+# Close the client connection socket
+connectionSocket.close()
+serverSocket.close() 
+sys.exit() #Terminate the program after sending the corresponding dat
